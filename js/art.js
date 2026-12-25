@@ -119,10 +119,10 @@ function person(ctx, look, x, y, s, t, o = {}) { // look = [shirt, hair, trouser
   if (o.captain) { S(curve([[-46, hy - 26], [-42, hy - 56], [0, hy - 66], [42, hy - 56], [46, hy - 26], [0, hy - 32]]), '#f7f9ff'); S(curve([[-40, hy - 22], [-38, hy - 34], [0, hy - 40], [38, hy - 34], [40, hy - 22], [0, hy - 26]]), '#22315c', { off: 3 }); dot(0, hy - 44, 6, 6, '#ffd22e') }
   ctx.restore(); X = old
 }
-function stone(ctx, k, x, y, s, t) {
+function stone(ctx, k, x, y, s, t, w = '#fff') {
   const old = X; X = ctx; ctx.save(); ctx.translate(x, y + sin(t * 3 + x) * 3 * s); ctx.scale(s, s); const e = k === 'fire' ? { c: '#e8413a', l: '#ffb38a', d: '#8c1d2b' } : EL[k]
   S(poly([[-24, -14], [-12, -38], [14, -40], [27, -18], [16, 0], [-14, 0]]), e.c, { off: 6 }); path(poly([[-12, -36], [12, -38], [4, -22], [-16, -16]])); X.fillStyle = e.l; X.globalAlpha *= .8; X.fill(); X.globalAlpha /= .8
-  X.translate(2, -17); const w = '#fff'
+  X.translate(2, -17)
   if (k === 'lightning') { path(poly([[2, -13], [-9, 3], [-1, 3], [-4, 14], [9, -3], [1, -3]])); X.fillStyle = w; X.fill() } else if (k === 'ice') for (let i = 0; i < 3; i++) L(c => { const a = i * Math.PI / 3; c.moveTo(cos(a) * 11, sin(a) * 11); c.lineTo(-cos(a) * 11, -sin(a) * 11) }, 3.5, w)
   else if (k === 'fire' || k === 'lava') { path(curve([[-9, 6], [-5, -5], [0, -14], [4, -4], [9, 4], [0, 14]])); X.fillStyle = w; X.fill(); if (k === 'lava') dot(0, 5, 4, 5, e.d) } else if (k === 'water') { path(curve([[0, -15], [9, 4], [0, 14], [-9, 4]])); X.fillStyle = w; X.fill() } else if (k === 'leaf') { path(curve([[-10, 9], [-8, -8], [11, -12], [7, 7]])); X.fillStyle = w; X.fill(); L(c => { c.moveTo(-9, 10); c.lineTo(5, -5) }, 2.5, e.d) } else { path(poly([[0, -13], [9, -2], [0, 13], [-9, -2]])); X.fillStyle = w; X.fill() }
   ctx.restore(); X = old
