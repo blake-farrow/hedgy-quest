@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hedgy Quest</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore, make buddies, and evolve Hedgy the hedgehog with magic stones. A free browser game.">
+<meta property="og:title" content="Hedgy Quest"><meta property="og:description" content="Explore, make buddies, and evolve Hedgy with magic stones!"><meta property="og:image" content="https://blake-farrow.github.io/hedgy-quest/preview.png">
+<meta name="theme-color" content="#2a1f3d"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="cv"></canvas>
+<div id="hud" hidden><div id="place"></div><div id="bag"></div><button id="menuBtn" aria-label="Open menu">Menu</button></div>
+<button id="act" hidden></button><div id="stick" hidden><i></i></div><div id="toast" role="status"></div>
+<div id="battle" hidden><div id="foeCard" class="card"></div><div id="meCard" class="card"></div><div id="panel"><div id="msg"></div><div id="btns"></div></div></div>
+<div id="talk" hidden><b id="who"></b><p id="line"></p><div id="opts"></div><span id="next">▼</span></div>
+<div id="menu" hidden></div><div id="title"><div id="tbtns"></div><p id="hint">Arrow keys or WASD to walk, Space to talk. On a phone, drag to walk.</p></div><div id="fade"></div>
+<script src="js/data.js"></script><script src="js/art.js"></script><script src="js/scenery.js"></script><script src="js/audio.js"></script><script src="js/ui.js"></script><script src="js/battle.js"></script><script src="js/world.js"></script></body></html>
